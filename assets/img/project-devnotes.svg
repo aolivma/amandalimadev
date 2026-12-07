@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">DevNotes</title>
+  <desc id="desc">Editor de notas em markdown escuro com cartões sobrepostos em tons de âmbar e rosa.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1310"/>
+      <stop offset="0.55" stop-color="#0e0b0a"/>
+      <stop offset="1" stop-color="#090809"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="2%" r="64%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#f43f5e" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171214"/>
+      <stop offset="1" stop-color="#0f0d0f"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.032"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- Editor principal -->
+  <g>
+    <rect x="160" y="145" width="760" height="470" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.09"/>
+    <path d="M160 163a18 18 0 0 1 18-18h724a18 18 0 0 1 18 18v33H160z" fill="#ffffff" fill-opacity="0.03"/>
+    <line x1="160" y1="196" x2="920" y2="196" stroke="#ffffff" stroke-opacity="0.07"/>
+    <circle cx="188" cy="171" r="5" fill="#f87171" fill-opacity="0.6"/>
+    <circle cx="206" cy="171" r="5" fill="#fbbf24" fill-opacity="0.6"/>
+    <circle cx="224" cy="171" r="5" fill="#34d399" fill-opacity="0.5"/>
+    <text x="540" y="175" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#71717a">devnotes.md</text>
+    <rect x="830" y="160" width="72" height="22" rx="6" fill="#fbbf24" fill-opacity="0.09" stroke="#fbbf24" stroke-opacity="0.18"/>
+    <text x="866" y="174" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#fcd34d">markdown</text>
+
+    <!-- Sidebar de notas -->
+    <rect x="184" y="220" width="196" height="370" rx="12" fill="#ffffff" fill-opacity="0.022"/>
+    <rect x="204" y="240" width="64" height="8" rx="4" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="204" y="270" width="156" height="54" rx="9" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.14"/>
+    <rect x="218" y="285" width="96" height="7" rx="3.5" fill="#fcd34d" fill-opacity="0.8"/>
+    <rect x="218" y="301" width="70" height="6" rx="3" fill="#ffffff" fill-opacity="0.18"/>
+    <g fill="#ffffff" fill-opacity="0.13">
+      <rect x="218" y="348" width="112" height="6" rx="3"/>
+      <rect x="218" y="364" width="84" height="6" rx="3"/>
+      <rect x="218" y="402" width="124" height="6" rx="3"/>
+      <rect x="218" y="418" width="96" height="6" rx="3"/>
+      <rect x="218" y="456" width="108" height="6" rx="3"/>
+      <rect x="218" y="472" width="72" height="6" rx="3"/>
+      <rect x="218" y="510" width="118" height="6" rx="3"/>
+      <rect x="218" y="526" width="88" height="6" rx="3"/>
+    </g>
+    <rect x="204" y="548" width="156" height="24" rx="7" fill="#ffffff" fill-opacity="0.03"/>
+    <text x="218" y="564" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">+ nova nota</text>
+
+    <!-- Conteúdo do editor -->
+    <text x="416" y="252" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.5" fill="#f4f4f5">Ideias para o próximo projeto</text>
+    <text x="416" y="278" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#71717a">Atualizado há 4 minutos · 3 tags</text>
+
+    <rect x="416" y="304" width="76" height="20" rx="5" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.18"/>
+    <text x="454" y="318" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#fda4af">design</text>
+    <rect x="500" y="304" width="62" height="20" rx="5" fill="#fbbf24" fill-opacity="0.1" stroke="#fbbf24" stroke-opacity="0.18"/>
+    <text x="531" y="318" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#fcd34d">web</text>
+    <rect x="570" y="304" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="618" y="318" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#a1a1aa">acessibilidade</text>
+
+    <g>
+      <text x="416" y="364" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#e4e4e7">Checklist</text>
+      <rect x="416" y="380" width="16" height="16" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+      <path d="M420 388l2.5 2.5 5.5-5.5" fill="none" stroke="#2b1a05" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="444" y="392" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#a1a1aa">Definir paleta e tipografia</text>
+
+      <rect x="416" y="408" width="16" height="16" rx="4" fill="#fbbf24" fill-opacity="0.85"/>
+      <path d="M420 416l2.5 2.5 5.5-5.5" fill="none" stroke="#2b1a05" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="444" y="420" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#a1a1aa">Mapear fluxos principais</text>
+
+      <rect x="416" y="436" width="16" height="16" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="444" y="448" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#71717a">Testar com usuários reais</text>
+    </g>
+
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">
+      <text x="416" y="484" fill="#71717a">```ts</text>
+      <text x="416" y="508" fill="#c4b5fd">const</text>
+      <text x="448" y="508" fill="#e4e4e7">idea</text>
+      <text x="478" y="508" fill="#71717a">=</text>
+      <text x="492" y="508" fill="#5eead4">createNote</text>
+      <text x="556" y="508" fill="#e4e4e7">()</text>
+      <text x="416" y="530" fill="#71717a">```</text>
+    </g>
+    <rect x="416" y="548" width="2" height="18" fill="#fbbf24" fill-opacity="0.9"/>
+  </g>
+
+  <!-- Cartão flutuante: nota salva -->
+  <g transform="rotate(4 1014 330)">
+    <rect x="940" y="262" width="194" height="112" rx="14" fill="#151013" stroke="#ffffff" stroke-opacity="0.1"/>
+    <rect x="940" y="262" width="194" height="4" rx="2" fill="url(#accent)"/>
+    <circle cx="968" cy="298" r="11" fill="#34d399" fill-opacity="0.14"/>
+    <path d="M963 298l3.5 3.5 6.5-6.5" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="988" y="302" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#e4e4e7">Nota salva</text>
+    <text x="960" y="328" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">sincronizada agora</text>
+    <rect x="960" y="344" width="154" height="6" rx="3" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="960" y="356" width="110" height="6" rx="3" fill="#ffffff" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Cartão flutuante: busca -->
+  <g transform="rotate(-3 1002 472)">
+    <rect x="928" y="432" width="206" height="82" rx="13" fill="#141013" stroke="#ffffff" stroke-opacity="0.1"/>
+    <rect x="944" y="448" width="174" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.06"/>
+    <circle cx="960" cy="462" r="5" fill="none" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="964" y1="466" x2="968" y2="470" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="980" y="466" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">buscar notas…</text>
+    <text x="944" y="500" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" fill="#52525b">⌘ K para abrir</text>
+  </g>
+
+  <text x="160" y="692" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="4" fill="#756657">DEVNOTES</text>
+  <text x="920" y="692" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5" fill="#5d4f43">PRODUTIVIDADE / 2026</text>
+</svg>

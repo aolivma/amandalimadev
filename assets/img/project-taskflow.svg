@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">Taskflow</title>
+  <desc id="desc">Interface de terminal em tons de verde-água ao lado de uma lista de tarefas concluídas.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a19"/>
+      <stop offset="0.55" stop-color="#0a0f11"/>
+      <stop offset="1" stop-color="#07090b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="2%" r="62%">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#14b8a6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.032"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- Janela do terminal -->
+  <g>
+    <rect x="140" y="125" width="920" height="480" rx="18" fill="#0b1112" stroke="#ffffff" stroke-opacity="0.09"/>
+    <path d="M140 143a18 18 0 0 1 18-18h884a18 18 0 0 1 18 18v33H140z" fill="#ffffff" fill-opacity="0.03"/>
+    <line x1="140" y1="176" x2="1060" y2="176" stroke="#ffffff" stroke-opacity="0.07"/>
+
+    <circle cx="168" cy="151" r="5" fill="#f87171" fill-opacity="0.6"/>
+    <circle cx="186" cy="151" r="5" fill="#fbbf24" fill-opacity="0.5"/>
+    <circle cx="204" cy="151" r="5" fill="#34d399" fill-opacity="0.55"/>
+    <text x="600" y="155" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#71717a">taskflow — zsh</text>
+    <rect x="964" y="140" width="72" height="22" rx="6" fill="#2dd4bf" fill-opacity="0.1" stroke="#2dd4bf" stroke-opacity="0.2"/>
+    <circle cx="978" cy="151" r="3" fill="#2dd4bf"/>
+    <text x="988" y="154" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#5eead4">online</text>
+
+    <!-- Coluna de código -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" letter-spacing="0.2">
+      <text x="176" y="218" fill="#5eead4">$</text>
+      <text x="196" y="218" fill="#d4d4d8">npx taskflow init</text>
+      <text x="176" y="250" fill="#34d399">✓</text>
+      <text x="196" y="250" fill="#8b8b95">Projeto criado em 1,2s</text>
+
+      <text x="176" y="296" fill="#5eead4">$</text>
+      <text x="196" y="296" fill="#d4d4d8">npm run dev</text>
+      <text x="176" y="328" fill="#34d399">→</text>
+      <text x="196" y="328" fill="#5eead4">http://localhost:3000</text>
+
+      <text x="176" y="378" fill="#71717a">// estado do workspace</text>
+      <text x="176" y="408" fill="#a1a1aa">{</text>
+      <text x="196" y="436" fill="#c4b5fd">"tasks"</text>
+      <text x="246" y="436" fill="#71717a">:</text>
+      <text x="258" y="436" fill="#fbbf24">12</text>
+      <text x="276" y="436" fill="#a1a1aa">,</text>
+      <text x="196" y="462" fill="#c4b5fd">"done"</text>
+      <text x="238" y="462" fill="#71717a">:</text>
+      <text x="250" y="462" fill="#34d399">8</text>
+      <text x="262" y="462" fill="#a1a1aa">,</text>
+      <text x="196" y="488" fill="#c4b5fd">"blocked"</text>
+      <text x="262" y="488" fill="#71717a">:</text>
+      <text x="274" y="488" fill="#f87171">1</text>
+      <text x="176" y="514" fill="#a1a1aa">}</text>
+      <rect x="176" y="540" width="7" height="15" fill="#2dd4bf" fill-opacity="0.8"/>
+    </g>
+
+    <line x1="640" y1="176" x2="640" y2="605" stroke="#ffffff" stroke-opacity="0.06"/>
+
+    <!-- Painel de tarefas -->
+    <text x="676" y="216" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#e9e9ec">Tarefas de hoje</text>
+    <rect x="826" y="200" width="66" height="22" rx="11" fill="#2dd4bf" fill-opacity="0.1" stroke="#2dd4bf" stroke-opacity="0.18"/>
+    <text x="859" y="215" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#5eead4">8 / 12</text>
+
+    <!-- Tarefa 1 -->
+    <rect x="676" y="242" width="344" height="68" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.05"/>
+    <rect x="696" y="263" width="18" height="18" rx="5" fill="#2dd4bf" fill-opacity="0.85"/>
+    <path d="M700 272l3.5 3.5 7-7" fill="none" stroke="#06211e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="728" y="270" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d4d4d8">Revisar autenticação</text>
+    <text x="728" y="288" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">Prioridade alta · hoje</text>
+    <rect x="958" y="262" width="42" height="18" rx="9" fill="#34d399" fill-opacity="0.1"/>
+    <text x="979" y="274.5" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6ee7b7">feito</text>
+
+    <!-- Tarefa 2 -->
+    <rect x="676" y="320" width="344" height="68" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.05"/>
+    <rect x="696" y="341" width="18" height="18" rx="5" fill="#2dd4bf" fill-opacity="0.85"/>
+    <path d="M700 350l3.5 3.5 7-7" fill="none" stroke="#06211e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="728" y="348" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d4d4d8">Deploy de preview</text>
+    <text x="728" y="366" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">Vercel · branch feat/ui</text>
+    <rect x="958" y="340" width="42" height="18" rx="9" fill="#34d399" fill-opacity="0.1"/>
+    <text x="979" y="352.5" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6ee7b7">feito</text>
+
+    <!-- Tarefa 3 -->
+    <rect x="676" y="398" width="344" height="68" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.05"/>
+    <rect x="696" y="419" width="18" height="18" rx="5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="728" y="426" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d4d4d8">Documentar API</text>
+    <text x="728" y="444" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">OpenAPI · endpoints v2</text>
+    <rect x="958" y="418" width="42" height="18" rx="9" fill="#ffffff" fill-opacity="0.04"/>
+    <text x="979" y="430.5" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#8b8b95">aberto</text>
+
+    <!-- Tarefa 4 -->
+    <rect x="676" y="476" width="344" height="68" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.05"/>
+    <rect x="696" y="497" width="18" height="18" rx="5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="728" y="504" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#d4d4d8">Escrever testes E2E</text>
+    <text x="728" y="522" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#71717a">Playwright · fluxo de login</text>
+    <rect x="958" y="496" width="42" height="18" rx="9" fill="#ffffff" fill-opacity="0.04"/>
+    <text x="979" y="508.5" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#8b8b95">aberto</text>
+  </g>
+
+  <text x="140" y="692" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="4" fill="#54706d">TASKFLOW</text>
+  <text x="1060" y="692" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5" fill="#40504f">FULL-STACK / 2026</text>
+</svg>
