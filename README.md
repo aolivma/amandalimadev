@@ -56,12 +56,12 @@ Todo o conteúdo fica em `index.html`:
 
 Este template vem com dados de exemplo. Antes de publicar, revise:
 
-- [ ] `contato@amandalima.dev` — use um e-mail que você realmente leia.
-- [ ] `https://www.linkedin.com/in/amandalima` — link do seu perfil.
+- [ ] `amanda@amandalima.dev` — e-mail de contato.
+- [ ] `https://www.linkedin.com/in/amandaollima/` — link do seu perfil.
 - [ ] `https://github.com/aolivma` — já aponta para o seu GitHub.
 - [ ] Nomes, descrições e links dos projetos (todos apontam para o seu perfil).
 - [ ] Textos da seção "Sobre" e do painel "Agora".
-- [ ] Status "Disponível para novos projetos", se for o caso.
+- [ ] Status "Não disponível para novos projetos", conforme sua disponibilidade.
 - [ ] `og-image.svg` / `og-image.png` e `favicon.svg` quando quiser usar sua marca.
 
 ### Cores e tipografia
