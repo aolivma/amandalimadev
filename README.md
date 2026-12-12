@@ -25,14 +25,21 @@ Depois abra <http://localhost:8000>.
 .
 ├── index.html                  # Conteúdo principal do portfólio
 ├── 404.html                    # Página de erro personalizada
+├── projetos/
+│   └── bolso/
+│       └── index.html          # Estudo de caso do Bolso
 ├── assets/
-│   ├── css/styles.css          # Tema, layout e responsividade
-│   ├── js/main.js              # Menu mobile, scrollspy e animações
+│   ├── css/
+│   │   ├── styles.css          # Tema, layout e responsividade
+│   │   └── projeto.css         # Estilos das páginas de projeto
+│   ├── js/main.js              # Menu mobile, scrollspy, animações e cópia
 │   └── img/
 │       ├── favicon.svg
 │       ├── og-image.png        # Imagem de compartilhamento (1200×630)
 │       ├── og-image.svg        # Fonte editável da imagem acima
-│       └── project-*.svg       # Capas dos projetos
+│       ├── bolso-*.svg         # Mockups do estudo de caso do Bolso
+│       ├── bolso-og.png        # Compartilhamento do projeto Bolso
+│       └── project-*.svg       # Capas dos demais projetos
 ├── CNAME                       # Domínio personalizado do GitHub Pages
 ├── .nojekyll                   # Desativa o processamento do Jekyll
 ├── robots.txt
@@ -86,6 +93,19 @@ projeto, copie um card e ajuste os dados. A grade se reorganiza sozinha.
 
 As capas são SVGs em `assets/img/`. Substitua por screenshots reais (PNG/WebP)
 quando tiver os projetos prontos, mantendo a proporção de `16:10`.
+
+### Páginas de projeto
+
+O estudo de caso do Bolso fica em `projetos/bolso/index.html` e usa
+`assets/css/projeto.css` além do CSS principal. As imagens ficam em
+`assets/img/bolso-*.svg` e a imagem de compartilhamento em `bolso-og.png`,
+gerada a partir de `bolso-og.svg`.
+
+Para criar outra página de projeto, copie a pasta `projetos/bolso/`, ajuste o
+conteúdo, os links, o JSON-LD e as imagens. A estrutura de classes `.case-*`
+já cobre hero, números, galeria, passos, diferenciais, tecnologia e instalação.
+Não esqueça de adicionar a nova URL ao `sitemap.xml` e de linká-la no card
+correspondente em `index.html`.
 
 ### Imagem de compartilhamento
 

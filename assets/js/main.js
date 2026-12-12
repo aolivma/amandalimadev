@@ -105,4 +105,61 @@
   /* ---------- Ano no rodapé ---------- */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- Copiar comandos ---------- */
+  const copyButtons = document.querySelectorAll("[data-copy]");
+
+  const legacyCopy = (text) => {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    return copied;
+  };
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Alguns navegadores bloqueiam a Clipboard API mesmo em HTTPS.
+      }
+    }
+
+    if (!legacyCopy(text)) {
+      throw new Error("copy failed");
+    }
+  };
+
+  copyButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.getAttribute("data-copy") || "";
+      const label = button.querySelector("span");
+      const original = label ? label.textContent : "";
+      const originalAria = button.getAttribute("aria-label");
+
+      try {
+        await copyText(text);
+
+        if (label) label.textContent = "Copiado";
+        button.setAttribute("aria-label", "Copiado");
+        button.classList.add("is-copied");
+
+        window.setTimeout(() => {
+          if (label) label.textContent = original;
+          if (originalAria) button.setAttribute("aria-label", originalAria);
+          button.classList.remove("is-copied");
+        }, 1800);
+      } catch {
+        if (label) label.textContent = "Selecione e copie";
+        button.setAttribute("aria-label", "Selecione e copie os comandos manualmente");
+      }
+    });
+  });
 })();

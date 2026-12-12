@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolso — Gerenciador de área de transferência para macOS | Amanda Lima</title>
+  <meta name="description" content="Conheça o Bolso: gerenciador de área de transferência nativo, local-first e open source para macOS. Histórico de textos e imagens com busca sem acentos, etiquetas, favoritos e deduplicação SHA-256.">
+  <meta name="author" content="Amanda Lima">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://amandalima.dev/projetos/bolso/">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="amandalima.dev">
+  <meta property="og:title" content="Bolso — o que você copia, de volta ao alcance">
+  <meta property="og:description" content="Um gerenciador de área de transferência para macOS, nativo e local-first. Histórico de textos e imagens com busca, etiquetas, favoritos e deduplicação.">
+  <meta property="og:url" content="https://amandalima.dev/projetos/bolso/">
+  <meta property="og:image" content="https://amandalima.dev/assets/img/bolso-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bolso — gerenciador de área de transferência para macOS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bolso — o que você copia, de volta ao alcance">
+  <meta name="twitter:description" content="Gerenciador de área de transferência nativo e local-first para macOS. Histórico de textos e imagens com busca, etiquetas e favoritos.">
+  <meta name="twitter:image" content="https://amandalima.dev/assets/img/bolso-og.png">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/img/bolso-cover.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/projeto.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Bolso",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13+",
+      "description": "Gerenciador de área de transferência nativo, local-first e open source para macOS. Captura textos e imagens, com busca, etiquetas, favoritos e deduplicação por SHA-256.",
+      "url": "https://amandalima.dev/projetos/bolso/",
+      "downloadUrl": "https://github.com/aolivma/bolso/releases",
+      "softwareVersion": "2.0.0",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "Amanda Lima",
+        "url": "https://amandalima.dev"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "screenshot": "https://amandalima.dev/assets/img/bolso-cover.svg"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://amandalima.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://amandalima.dev/#projetos"},
+        {"@type": "ListItem", "position": 3, "name": "Bolso", "item": "https://amandalima.dev/projetos/bolso/"}
+      ]
+    }
+  </script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header case-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Amanda Lima — voltar ao início">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span class="brand-text">amandalima<span class="dot">.dev</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span class="nav-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="/#sobre">Sobre</a>
+        <a href="/#projetos" class="is-active" aria-current="true">Projetos</a>
+        <a href="/#contato">Contato</a>
+        <a class="nav-cta" href="https://github.com/aolivma" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href="/">Início</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/#projetos">Projetos</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Bolso</span>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="container case-hero" aria-labelledby="case-title">
+      <div class="case-hero-copy">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          Projeto open source · macOS
+        </p>
+
+        <h1 id="case-title">Bolso<span class="dot">.</span></h1>
+
+        <p class="case-lead">
+          Um gerenciador de área de transferência nativo, local-first e
+          open source. O Bolso guarda os textos e imagens que você copia em
+          qualquer aplicativo e devolve cada um deles com um clique — sem
+          conta, sem nuvem e sem interromper o que você estava fazendo.
+        </p>
+
+        <div class="case-actions">
+          <a class="btn btn-primary" href="#instalar">
+            Instalar com Homebrew
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/aolivma/bolso" target="_blank" rel="noopener noreferrer">
+            Ver no GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <ul class="case-meta" role="list" aria-label="Informações do projeto">
+          <li>Swift 6</li>
+          <li>macOS 13+</li>
+          <li>AGPL-3.0</li>
+          <li>versão 2.0.0</li>
+          <li>100% local</li>
+        </ul>
+      </div>
+
+      <figure class="case-hero-visual">
+        <img src="/assets/img/bolso-cover.svg" alt="Tela de Mac com o painel do Bolso aberto na barra de menus, mostrando histórico de links, códigos e imagens com busca, filtros, etiquetas e favoritos" width="1200" height="750" fetchpriority="high" decoding="async">
+        <figcaption>Painel do Bolso · 400 × 600 pt</figcaption>
+      </figure>
+    </section>
+
+    <!-- Números -->
+    <section class="container" aria-label="Números do projeto">
+      <ul class="case-stats" role="list">
+        <li>
+          <strong>500–5.000</strong>
+          <span>itens no histórico, com limite configurável</span>
+        </li>
+        <li>
+          <strong>0,4 s</strong>
+          <span>de intervalo na captura do pasteboard</span>
+        </li>
+        <li>
+          <strong>SHA-256</strong>
+          <span>deduplicação por conteúdo, sem repetições</span>
+        </li>
+        <li>
+          <strong>0</strong>
+          <span>dados enviados para a rede ou para uma conta</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contexto -->
+    <section class="container case-section" id="contexto" aria-labelledby="contexto-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">01 — Contexto</p>
+          <h2 id="contexto-title">O que é um gerenciador de área de transferência?</h2>
+        </div>
+      </div>
+
+      <div class="case-split">
+        <div class="case-copy" data-reveal>
+          <p>
+            Todo computador tem uma área de transferência: um espaço temporário
+            onde o último item copiado fica disponível para colar. No macOS, ela
+            guarda <strong>um item por vez</strong> — no momento em que você copia
+            outra coisa, o anterior desaparece.
+          </p>
+          <p>
+            Um gerenciador de área de transferência mantém um histórico do que
+            passou por ali. Em vez de depender da memória ou de voltar ao
+            aplicativo de origem, você abre uma lista, busca e reutiliza
+            qualquer texto, link ou imagem que já copiou.
+          </p>
+          <p>
+            Parece um detalhe pequeno. Mas em trabalhos que alternam entre várias
+            fontes, ele elimina dezenas de idas e voltas por dia — e evita aquele
+            momento em que você copia algo por cima do que ia colar.
+          </p>
+
+          <ul class="case-signals" role="list" aria-label="Sinais de que um gerenciador ajuda">
+            <li>Você já copiou a mesma informação três vezes.</li>
+            <li>Perdeu um trecho importante ao copiar outra coisa.</li>
+            <li>Alterna entre cinco apps para montar um único texto.</li>
+            <li>Já quis colar algo que copiou ontem.</li>
+          </ul>
+        </div>
+
+        <figure class="case-figure" data-reveal>
+          <img src="/assets/img/bolso-clipboard.svg" alt="Comparação entre a área de transferência padrão do macOS, que guarda apenas o último item, e o histórico do Bolso, que mantém vários itens pesquisáveis" width="1200" height="600" loading="lazy" decoding="async">
+          <figcaption><strong>Um espaço, um item</strong> — e como o Bolso transforma isso em um histórico pesquisável.</figcaption>
+        </figure>
+      </div>
+
+      <div class="case-cards">
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg>
+          </span>
+          <h3>Para escrever</h3>
+          <p>Recupere um parágrafo, uma citação ou um link sem sair do rascunho. Monte um texto com trechos de várias fontes.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+          </span>
+          <h3>Para desenvolver</h3>
+          <p>Guarde snippets, comandos, tokens e stack traces. Cole o comando certo sem voltar ao terminal.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="12.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="14.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20 2 2 0 0 0 0-4 6 6 0 1 1 0-12h2a8 8 0 0 0-2-4z"/></svg>
+          </span>
+          <h3>Para desenhar</h3>
+          <p>Mantenha cores, textos de interface e referências à mão. Busque por etiqueta quando não lembrar o nome.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="container case-section" id="como-funciona" aria-labelledby="como-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">02 — Funcionamento</p>
+          <h2 id="como-title">O histórico acontece em segundo plano.</h2>
+        </div>
+      </div>
+
+      <div class="case-copy" data-reveal>
+        <p>
+          O Bolso vive na barra de menus e observa o pasteboard em intervalos de
+          0,4 s — não existe evento nativo de clipboard no macOS. Quando algo
+          novo aparece, ele valida, calcula o hash e guarda. Você só percebe o
+          resultado na hora de colar.
+        </p>
+      </div>
+
+      <ol class="case-steps" role="list">
+        <li class="case-step" data-reveal>
+          <span class="case-step-index">01</span>
+          <h3>Copie normalmente</h3>
+          <p>Textos e imagens copiados em qualquer app entram no histórico em até um segundo. Conteúdo confidencial é ignorado.</p>
+        </li>
+        <li class="case-step" data-reveal>
+          <span class="case-step-index">02</span>
+          <h3>Abra o painel</h3>
+          <p>Clique no ícone do bolso na barra de menus. Sem janela no Dock, sem atalho obrigatório, sem interrupção.</p>
+        </li>
+        <li class="case-step" data-reveal>
+          <span class="case-step-index">03</span>
+          <h3>Encontre o que precisa</h3>
+          <p>Busque por texto ou etiqueta, filtre por imagens ou textos e marque favoritos para manter à mão.</p>
+        </li>
+        <li class="case-step" data-reveal>
+          <span class="case-step-index">04</span>
+          <h3>Reutilize com um clique</h3>
+          <p>O item volta para a área de transferência, o painel fecha e o foco retorna ao app anterior.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Por dentro do painel -->
+    <section class="container case-section" id="painel" aria-labelledby="painel-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">03 — Interface</p>
+          <h2 id="painel-title">Pequeno por fora. Organizado por dentro.</h2>
+        </div>
+      </div>
+
+      <div class="case-gallery">
+        <figure class="case-figure" data-reveal>
+          <img src="/assets/img/bolso-search.svg" alt="Painel do Bolso com a busca “reuni” ativa, encontrando itens com “reunião” e “REUNIÃO” sem diferenciar acentos nem maiúsculas" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption><strong>Busca instantânea.</strong> Ignora acentos e maiúsculas, procura no texto completo e nas etiquetas. “reuni” encontra “reunião”.</figcaption>
+        </figure>
+
+        <figure class="case-figure" data-reveal>
+          <img src="/assets/img/bolso-context-menu.svg" alt="Painel do Bolso com o menu de clique direito aberto sobre um item, mostrando as ações Copiar, Favoritar, Etiquetar e Excluir" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption><strong>Clique direito.</strong> Copiar, favoritar, etiquetar ou excluir sem sair do painel. O clique esquerdo copia e fecha.</figcaption>
+        </figure>
+
+        <figure class="case-figure" data-reveal>
+          <img src="/assets/img/bolso-tags.svg" alt="Painel do Bolso com o editor de etiquetas aberto, permitindo adicionar várias etiquetas livres a um item" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption><strong>Etiquetas livres.</strong> Várias por item, com sugestões das que você já usa. Sem pastas, sem hierarquia.</figcaption>
+        </figure>
+
+        <figure class="case-figure" data-reveal>
+          <img src="/assets/img/bolso-images.svg" alt="Painel do Bolso filtrado por imagens, mostrando miniaturas de referências, capturas de tela e fotos com dimensões e etiquetas" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption><strong>Imagens também.</strong> Miniaturas nítidas com dimensões; o arquivo completo em PNG fica no seu disco.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section class="container case-section" id="recursos" aria-labelledby="recursos-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">04 — Recursos</p>
+          <h2 id="recursos-title">O necessário, bem acabado.</h2>
+        </div>
+        <a class="text-link" href="https://github.com/aolivma/bolso#recursos" target="_blank" rel="noopener noreferrer">
+          Lista completa no README
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="case-cards">
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6"/></svg>
+          </span>
+          <h3>Captura automática</h3>
+          <p>Textos e imagens (PNG/TIFF) copiados em qualquer aplicativo, com polling de 0,4 s e limites de segurança.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </span>
+          <h3>Busca instantânea</h3>
+          <p>Debounce de 150 ms, sem diferenciar acentos ou maiúsculas. Procura no texto inteiro e nos nomes das etiquetas.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17"/></svg>
+          </span>
+          <h3>Deduplicação real</h3>
+          <p>Hash SHA-256 do conteúdo. Copiar algo repetido move o item ao topo, sem criar uma segunda linha.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6l9 9-6 6-9-9z"/><circle cx="7" cy="7" r="1.2"/></svg>
+          </span>
+          <h3>Etiquetas livres</h3>
+          <p>Múltiplas etiquetas por item, sugestões das já existentes e remoção automática das etiquetas órfãs.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          </span>
+          <h3>Favoritos protegidos</h3>
+          <p>Itens favoritos nunca são removidos pela limpeza automática e podem ser filtrados pela estrela no cabeçalho.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <h3>Limite previsível</h3>
+          <p>De 500 a 5.000 itens. Ao exceder, o não favorito mais antigo sai primeiro. Você escolhe o tamanho do histórico.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9v6M15 9v6"/></svg>
+          </span>
+          <h3>Pausa de captura</h3>
+          <p>Um clique para parar de registrar em momentos sensíveis. O ícone na barra indica quando a captura está pausada.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+          </span>
+          <h3>Imagens no histórico</h3>
+          <p>Miniaturas nítidas no SQLite e arquivo completo em PNG no disco, com as dimensões originais visíveis.</p>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <span class="case-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>100% local</h3>
+          <p>Sem conta, telemetria, sincronização ou acesso à rede. Os dados ficam em um SQLite no seu diretório de usuário.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cenários -->
+    <section class="container case-section" id="cenarios" aria-labelledby="cenarios-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">05 — No dia a dia</p>
+          <h2 id="cenarios-title">Feito para o seu fluxo.</h2>
+        </div>
+      </div>
+
+      <div class="case-copy" data-reveal>
+        <p>
+          Um histórico só é útil quando você consegue encontrar o que guardou.
+          As etiquetas e a busca resolvem isso — e transformam o painel em uma
+          extensão da memória, não em um depósito de coisas aleatórias.
+        </p>
+      </div>
+
+      <div class="persona-grid">
+        <article class="persona" data-reveal>
+          <span class="persona-label">Desenvolvimento</span>
+          <blockquote>“Copio um snippet, um comando e um stack trace. Colo cada um na ordem que preciso, sem voltar ao terminal.”</blockquote>
+          <p>Etiquetas como <code>snippet</code>, <code>api</code> e <code>erro</code> mantêm o histórico encontrável.</p>
+        </article>
+
+        <article class="persona" data-reveal>
+          <span class="persona-label">Design</span>
+          <blockquote>“Guardo hex, textos de interface e referências com etiquetas. A busca acha até quando esqueço o acento.”</blockquote>
+          <p>Imagens entram com miniatura e dimensões; a busca por etiqueta resolve o que não tem texto.</p>
+        </article>
+
+        <article class="persona" data-reveal>
+          <span class="persona-label">Escrita &amp; produto</span>
+          <blockquote>“Trechos de e-mail, atas e links ficam a um clique. Nada se perde quando copio a próxima coisa.”</blockquote>
+          <p>Favoritos preservam o que você usa toda semana; o limite previsível mantém o resto sob controle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="container case-section" id="diferenciais" aria-labelledby="diferenciais-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">06 — Diferenciais</p>
+          <h2 id="diferenciais-title">Onde o Bolso se destaca.</h2>
+        </div>
+      </div>
+
+      <div class="case-copy" data-reveal>
+        <p>
+          Além de guardar o que você copia, o Bolso foi desenhado para manter o
+          histórico organizado, previsível e sob o seu controle. Estes são os
+          pontos que fazem diferença no uso diário.
+        </p>
+      </div>
+
+      <div class="advantage-grid">
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6l9 9-6 6-9-9z"/><circle cx="7" cy="7" r="1.2"/></svg>
+          </span>
+          <div>
+            <h3>Etiquetas de verdade</h3>
+            <p>Não é só fixar no topo: classifique por assunto e combine quantas etiquetas quiser no mesmo item.</p>
+          </div>
+        </article>
+
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17"/></svg>
+          </span>
+          <div>
+            <h3>Deduplicação por hash</h3>
+            <p>SHA-256 evita repetição e mantém o histórico limpo. Copiou de novo? O item sobe ao topo, sem duplicar.</p>
+          </div>
+        </article>
+
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <h3>Limite previsível</h3>
+            <p>Escolha 500, 1.000, 2.000 ou 5.000 itens. Favoritos nunca são removidos pela limpeza automática.</p>
+          </div>
+        </article>
+
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h3>Privacidade verificável</h3>
+            <p>Código aberto, sem conta, telemetria, sincronização ou acesso à rede. Os dados ficam em SQLite no seu Mac.</p>
+          </div>
+        </article>
+
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          </span>
+          <div>
+            <h3>Sem permissões extras</h3>
+            <p>Copiar e fechar, sem auto-colagem. O Bolso não pede permissão de Acessibilidade para funcionar.</p>
+          </div>
+        </article>
+
+        <article class="advantage" data-reveal>
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+          </span>
+          <div>
+            <h3>Nativo e leve</h3>
+            <p>Swift 6, AppKit + SwiftUI e SQLite. Sem Electron, sem dependências externas e sem runtime empacotado.</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="case-callout" data-reveal>
+        <span class="case-callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17v.1"/></svg>
+        </span>
+        <div>
+          <h3>O que o Bolso ainda não faz</h3>
+          <p>
+            Na v1.0 não há atalho global configurável nem auto-colagem. São
+            decisões deliberadas para manter o app simples e sem permissões de
+            Acessibilidade. Se essas funções são indispensáveis para o seu fluxo,
+            vale considerar outras ferramentas; o Bolso é para quem quer um
+            histórico local, organizado e previsível.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Engenharia -->
+    <section class="container case-section" id="engenharia" aria-labelledby="engenharia-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow-line">07 — Engenharia</p>
+          <h2 id="engenharia-title">Nativo, local e sem dependências.</h2>
+        </div>
+      </div>
+
+      <div class="case-copy" data-reveal>
+        <p>
+          O Bolso é um app AppKit + SwiftUI, com uma biblioteca testável separada
+          da interface. A persistência é SQLite com WAL; a deduplicação usa
+          CryptoKit; as imagens são normalizadas com ImageIO. Nenhuma dependência
+          externa, nenhum runtime empacotado.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <article class="tech-card" data-reveal>
+          <span>Linguagem</span>
+          <strong>Swift 6</strong>
+          <p>Modo de linguagem 5, sem Xcode project. Build com Swift Package Manager.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span>Interface</span>
+          <strong>AppKit + SwiftUI</strong>
+          <p>Agente de barra de menus (LSUIElement), popover transient e lista preguiçosa.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span>Dados</span>
+          <strong>SQLite + WAL</strong>
+          <p>Transações ACID, índices e miniaturas no banco; PNGs completos no disco.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span>Privacidade</span>
+          <strong>Zero rede</strong>
+          <p>Sem telemetria, conta ou sincronização. Tipos confidenciais do macOS são ignorados.</p>
+        </article>
+      </div>
+
+      <pre class="tech-code" aria-label="Estrutura de módulos do projeto"><code><span class="c"># estrutura do projeto</span>
+Sources/
+├── <span class="k">BolsoCore/</span>        <span class="c"># lógica testável</span>
+│   ├── Models/         <span class="c"># ClipItemSummary, ItemKind, ItemFilter</span>
+│   ├── Storage/        <span class="c"># SQLite, SQLQueries e ClipStore</span>
+│   └── Services/       <span class="c"># captura, imagens, login, instância única</span>
+├── <span class="k">Bolso/</span>            <span class="c"># app (AppKit + SwiftUI)</span>
+│   └── UI/             <span class="c"># views, Theme e UIStrings</span>
+└── <span class="k">BolsoSelfTest/</span>     <span class="c"># testes executáveis</span></code></pre>
+
+      <div class="case-end">
+        <p>Sem dependências externas. O app inteiro é Swift + SQLite.</p>
+        <a class="text-link" href="https://github.com/aolivma/bolso" target="_blank" rel="noopener noreferrer">
+          Ver o código no GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Instalação -->
+    <section class="container case-section" id="instalar" aria-labelledby="instalar-title">
+      <div class="install-panel" data-reveal>
+        <div class="install-grid">
+          <div class="install-copy">
+            <img class="install-app-icon" src="/assets/img/bolso-icon.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <p class="eyebrow-line">08 — Experimente</p>
+            <h2 id="instalar-title">Coloque o Bolso no seu Mac.</h2>
+            <p>
+              Grátis, open source e sem conta. Requer macOS 13 ou superior e
+              Homebrew. O app é distribuído fora da App Store; o cask remove a
+              quarentena e abre o Bolso ao final.
+            </p>
+
+            <div class="install-links">
+              <a class="btn btn-primary" href="https://github.com/aolivma/bolso/releases" target="_blank" rel="noopener noreferrer">
+                Baixar release
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/aolivma/bolso#instalação" target="_blank" rel="noopener noreferrer">
+                Instruções completas
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <p class="install-note">
+              Se o macOS ainda bloquear o app:
+              <code>xattr -dr com.apple.quarantine /Applications/Bolso.app</code>
+            </p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>Terminal</span>
+              <button class="copy-btn" type="button" data-copy="brew tap aolivma/tap&#10;brew install --cask bolso" aria-label="Copiar comandos de instalação">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre><code><span class="prompt">$</span> brew tap aolivma/tap
+<span class="prompt">$</span> brew install --cask bolso</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-end">
+        <p>Bolso é um projeto de Amanda Lima, distribuído sob AGPL-3.0.</p>
+        <div class="case-end-links">
+          <a class="text-link" href="/#projetos">
+            Voltar aos projetos
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="text-link" href="mailto:amanda@amandalima.dev">
+            Falar comigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Amanda Lima. Feito com HTML, CSS e café.</p>
+      <a class="back-to-top" href="#topo">
+        Voltar ao topo
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
